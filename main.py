@@ -74,4 +74,20 @@ def webhook():
 
 if not TOKEN or not SECRET:
     print("Не заданы настройки бота.")
-  
+      print("Не заданы настройки бота.")
+
+if TOKEN and SECRET:
+    render_url = os.getenv("RENDER_EXTERNAL_URL")
+    if render_url:
+        try:
+            response = requests.post(
+                API + "/setWebhook",
+                json={
+                    "url": render_url.rstrip("/") + "/webhook",
+                    "secret_token": SECRET
+                },
+                timeout=15
+            )
+            print("Webhook setup:", response.status_code, response.text)
+        except requests.RequestException as e:
+            print("Webhook setup error:", e)
