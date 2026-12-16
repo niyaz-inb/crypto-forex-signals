@@ -74,8 +74,6 @@ def webhook():
 
 if not TOKEN or not SECRET:
     print("Не заданы настройки бота.")
-      print("Не заданы настройки бота.")
-
 if TOKEN and SECRET:
     render_url = os.getenv("RENDER_EXTERNAL_URL")
     if render_url:
